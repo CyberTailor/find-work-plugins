@@ -1,3 +1,7 @@
+2026-08-08  Anna  <cyber@sysrq.in>
+
+	* internal.py (bugs_from_raw_json): skip connecting to Bugzilla.
+
 2024-11-30  Anna  <cyber@sysrq.in>
 
 	* 1.0.0 release

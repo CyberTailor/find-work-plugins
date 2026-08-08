@@ -37,10 +37,8 @@ logger = logging.getLogger("find_work.plugins.bugzilla")
 @validate_call
 def bugs_from_raw_json(raw_json: str | bytes) -> list[Bug]:
     data = TypeAdapter(list[dict[str, JsonValue]]).validate_json(raw_json)
-    with requests_session() as session:
-        bz = bugzilla.Bugzilla(BUGZILLA_URL, requests_session=session,
-                               force_rest=True)
-        return [Bug(bz, dict=bug) for bug in data]
+    bz = bugzilla.Bugzilla(url=None, force_rest=True)
+    return [Bug(bz, dict=bug) for bug in data]
 
 
 def bugs_to_raw_json(data: Collection[Bug]) -> bytes:
