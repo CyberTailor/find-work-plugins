@@ -1,0 +1,57 @@
+.\" SPDX-FileType: DOCUMENTATION
+.\" SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
+.\" SPDX-License-Identifier: WTFPL
+.\" No warranty
+.Dd December 26, 2026
+.Dt FIND-WORK-FORGES 1
+.Os
+.Sh NAME
+.Nm "find-work forges"
+.Nd discover ebuilds to improve using software forges
+.Sh SYNOPSIS
+.Nm
+.Op Fl t
+.Fl r Ar repo
+.Ar command
+.Sh DESCRIPTION
+.Nm
+is a module for
+.Xr find-work 1
+that uses software forges, such as GitHub and Forgejo, to find work.
+.
+The options for
+.Nm
+are as follows:
+.Bl -tag -width Ds
+.It Fl r Ar repo , Fl -repo Ar repo
+Repository URL.
+This option is required.
+.
+.It Fl t , Fl -time
+Sort by the time last modified
+.Pq most recently modified first .
+.
+.El
+.Pp
+.
+.Ar command
+can be one of the following:
+.Bl -tag -width Ds -offset indent
+.It Ic pull-request
+.Dl Pq alias: Ic pulls , Ic pr
+.Pp
+List open pull requests.
+.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Find pull requests for orphaned packages installed on your system:
+.Pp
+.Dl "$ find-work -IO forges -r https://codeberg.org/gentoo/gentoo pulls"
+.Sh AUTHORS
+.An -nosplit
+The
+.Nm find-work
+utility was written by
+.An Anna Aq Mt cyber@sysrq.in .
