@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: CC0-1.0
+# SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
+
+[build-system]
+requires = ["flit_core >=3.11,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "find-work-forges"
+version = "1.0.0"
+authors = [
+    {name = "Anna", email = "cyber@sysrq.in"},
+]
+dynamic = ["description"]
+readme = "README.md"
+license = "WTFPL"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp<4,>=3.2",
+    "click",
+    "click-aliases",
+    "find-work<2,>=1",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Framework :: Pydantic",
+    "Framework :: Pydantic :: 2",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: System :: Software Distribution",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+keywords = [
+    "gentoo", "ebuild", "repository", "maintainer",
+    "forgejo", "codeberg", "github",
+]
+
+[dependency-groups]
+test = [
+    "pytest",
+    "pytest-import-check",
+]
+typecheck = [
+    "mypy",
+]
+lint = [
+    "bandit",
+    "pycodestyle",
+    "pyflakes",
+]
+
+[project.entry-points."find_work.plugins.v1"]
+forges = "find_work.plugins.forges"
+
+[project.urls]
+Home = "https://find-work.sysrq.in/"
+Source = "https://git.sysrq.in/find-work-plugins"
+Issues = "https://bugs.sysrq.in/enter_bug.cgi?product=Software&component=find-work"
+Changelog = "https://git.sysrq.in/find-work-plugins/plain/find-work-forges/ChangeLog"
+
+[tool.flit.module]
+name = "find_work.plugins.forges"
+
+[tool.flit.sdist]
+include = [
+    "ChangeLog",
+    "man/",
+]
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules --import-check"
+
+[tool.mypy]
+disallow_untyped_defs = true
+no_implicit_optional = true
+disallow_any_generics = true
+plugins = ["pydantic.mypy"]
+
+[tool.tox]
+requires = ["tox>=4.22"]
+env_list = ["3.12", "3.13", "3.14", "lint"]
+
+[tool.tox.env_run_base]
+description = "run the tests + mypy under {base_python}"
+ignore_errors = true
+dependency_groups = [
+    "test",
+    "typecheck",
+]
+commands = [
+    ["pytest", "-vv", "{tty:--color=yes}", "find_work"],
+    ["mypy", "--explicit-package-bases", "find_work"],
+]
+
+[tool.tox.env.lint]
+description = "run the linters"
+ignore_errors = true
+skip_install = true
+dependency_groups = ["lint"]
+commands = [
+    ["pyflakes", "find_work"],
+    ["pycodestyle", "find_work"],
+    ["bandit", "-r", "find_work"],
+]

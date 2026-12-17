@@ -1,0 +1,55 @@
+.\" SPDX-FileType: DOCUMENTATION
+.\" SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
+.\" SPDX-License-Identifier: WTFPL
+.\" No warranty
+.Dd December 12, 2026
+.Dt FIND-WORK-FORGES 1
+.Os
+.Sh NAME
+.Nm "find-work forges"
+.Nd discover ebuilds to improve using software forges
+.Sh SYNOPSIS
+.Nm
+.Fl r Ar repo
+.Ar command
+.Sh DESCRIPTION
+.Nm
+is a module for
+.Xr find-work 1
+that uses software forges to find work.
+.Pp
+Currently, only GitHub and Forgejo are supported.
+.
+The options for
+.Nm
+are as follows:
+.Bl -tag -width Ds
+.It Fl r Ar repo , Fl -repo Ar repo
+Repository URLs.
+This option is required.
+It can be repeated multiple times.
+.
+.El
+.Pp
+.
+.Ar command
+can be one of the following:
+.Bl -tag -width Ds -offset indent
+.It Ic pull-request
+.Dl Pq alias: Ic pull , Ic pr
+.Pp
+List open pull requests.
+.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+\" Find outdated GURU packages installed on your system:
+\" .Pp
+\" .Dl "$ find-work -I repology -r gentoo_ovl_guru outdated"
+.Sh AUTHORS
+.An -nosplit
+The
+.Nm find-work
+utility was written by
+.An Anna Aq Mt cyber@sysrq.in .
