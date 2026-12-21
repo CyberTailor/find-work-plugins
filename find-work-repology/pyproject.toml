@@ -102,30 +102,3 @@ module = [
     "gentoopm.*",
 ]
 ignore_missing_imports = true
-
-[tool.tox]
-requires = ["tox>=4.22"]
-env_list = ["3.12", "3.13", "3.14", "lint"]
-
-[tool.tox.env_run_base]
-description = "run the tests + mypy under {base_python}"
-ignore_errors = true
-dependency_groups = [
-    "test",
-    "typecheck",
-]
-commands = [
-    ["pytest", "-vv", "{tty:--color=yes}", "find_work", "tests"],
-    ["mypy", "--explicit-package-bases", "find_work", "tests"],
-]
-
-[tool.tox.env.lint]
-description = "run the linters"
-ignore_errors = true
-skip_install = true
-dependency_groups = ["lint"]
-commands = [
-    ["pyflakes", "find_work", "tests"],
-    ["pycodestyle", "find_work", "tests"],
-    ["bandit", "-r", "find_work"],
-]
