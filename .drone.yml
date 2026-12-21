@@ -9,8 +9,5 @@ steps:
   - name: test
     image: fedorapython/fedora-python-tox:latest
     commands:
-      - tox run
-      - tox -c find-work-bugzilla run
-      - tox -c find-work-pgo run
-      #- tox -c find-work-pkgcheck run
-      #- tox -c find-work-repology run
+      - dnf -y --setopt=tsflags=nodocs --setopt=deltarpm=false install uv reuse
+      - make -k

@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Anna <cyber@sysrq.in>
+# SPDX-License-Identifier: CC0-1.0
+
+PYTHON_VERSIONS := 3.12 3.13 3.14
+TEST_PY_TARGETS := $(addprefix test-py,$(PYTHON_VERSIONS))
+TYPECHECK_PY_TARGETS := $(addprefix typecheck-py,$(PYTHON_VERSIONS))
+
+.PHONY: all test-all lint-all publish
+
+all: test-all lint-all
+
+test-all: $(TEST_PY_TARGETS) $(TYPECHECK_PY_TARGETS)
+
+lint-all: lint-pyflakes lint-pycodestyle lint-bandit
+
+test-py%:
+	UV_PROJECT_ENVIRONMENT=.venv-$* uv run --python $* --group test \
+		pytest -vv
+
+typecheck-py%:
+	UV_PROJECT_ENVIRONMENT=.venv-$* uv run --python $* --group typecheck \
+		mypy --explicit-package-bases find_work
+
+lint-pyflakes:
+	uv run --group lint \
+		pyflakes find_work
+
+lint-pycodestyle:
+	uv run --group lint \
+		pycodestyle find_work
+
+lint-bandit:
+	uv run --group lint \
+		bandit -r find_work
+
+publish:
+	rm -rf dist
+	uv build
+	uv publish dist/*

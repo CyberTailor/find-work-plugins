@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: CC0-1.0
-# SPDX-FileCopyrightText: 2022-2024 Anna <cyber@sysrq.in>
+# SPDX-FileCopyrightText: 2022-2026 Anna <cyber@sysrq.in>
 
 .tox
 .mypy_cache
 .pytest_cache
+.venv
+.venv-*
 
 __pycache__
 *.py[co]
+uv.lock
 
 completions
 docs/_build
