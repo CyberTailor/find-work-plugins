@@ -57,7 +57,7 @@ def pkgcheck(options: MainOptions, message: str | None, jobs: int,
         plugin_options.jobs = jobs
 
     for key in plugin_options.attr_order:
-        options.breadcrumbs.feed_option(key, plugin_options[key])
+        options.breadcrumbs.feed_option(key, getattr(plugin_options, key))
 
 
 @pkgcheck.command(aliases=["s"])

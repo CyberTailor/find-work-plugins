@@ -70,7 +70,7 @@ def example(options: MainOptions, repo: str = "", *,
         plugin_options.repo = repo
 
     for key in plugin_options.attr_order:
-        options.breadcrumbs.feed_option(key, plugin_options[key])
+        options.breadcrumbs.feed_option(key, getattr(plugin_options, key))
 
 
 @example.command(aliases=["ls", "l"])

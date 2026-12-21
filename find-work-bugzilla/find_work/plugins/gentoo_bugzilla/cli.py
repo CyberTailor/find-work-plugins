@@ -92,7 +92,7 @@ def bugzilla(options: MainOptions, component: str | None = None,
         plugin_options.component = component or ""
 
     for key in plugin_options.attr_order:
-        options.breadcrumbs.feed_option(key, plugin_options[key])
+        options.breadcrumbs.feed_option(key, getattr(plugin_options, key))
 
 
 @bugzilla.command("list", aliases=["ls", "l"])
