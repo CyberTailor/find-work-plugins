@@ -1,13 +1,13 @@
 .\" SPDX-FileType: DOCUMENTATION
-.\" SPDX-FileCopyrightText: 2024 Anna <cyber@sysrq.in>
+.\" SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
 .\" SPDX-License-Identifier: WTFPL
 .\" No warranty
-.Dd July 1, 2024
+.Dd December 22, 2024
 .Dt FIND-WORK-BUGZILLA 1
 .Os
 .Sh NAME
 .Nm "find-work bugzilla"
-.Nd discover ebuilds to improve using Bugzilla data
+.Nd discover ebuilds to improve using Bugzilla
 .Sh SYNOPSIS
 .Nm
 .Op Fl t
@@ -19,7 +19,7 @@
 .Nm
 is a module for
 .Xr find-work 1
-that uses Gentoo Bugzilla API to find work.
+that uses Gentoo's Bugzilla instance to find work.
 .Pp
 .
 The options for
@@ -27,16 +27,16 @@ The options for
 are as follows:
 .Bl -tag -width Ds
 .It Fl c Ar name , Fl -component Ar name
-Component name on Gentoo Bugzilla.
+Component name on Gentoo's Bugzilla instance.
 .
 .It Fl p Ar name , Fl -product Ar name
-Product name on Gentoo Bugzilla.
+Product name on Gentoo's Bugzilla instance.
 .
 .It Fl Q Ar query , Fl -query
-Search terms for summary.
+Search terms for the summary.
 .
 .It Fl t , Fl -time
-Sort by time last modified
+Sort by the time last modified
 .Pq most recently modified first .
 .
 .El
@@ -49,6 +49,7 @@ can be one of the following:
 .Dl Pq alias: Ic ls , Ic l
 .Pp
 List open bugs.
+At most 10000 bugs can be fetched.
 .
 .El
 .Sh EXIT STATUS

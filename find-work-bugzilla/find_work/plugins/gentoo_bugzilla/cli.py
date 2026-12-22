@@ -40,9 +40,11 @@ def _list_bugs(options: MainOptions, **filters: Any) -> None:
     if raw_data:
         with dots(Status.CACHE_LOAD):
             data = bugs_from_raw_json(raw_data)
+            options.vecho(f" {len(data)} ok", nl=False, err=True)
     else:
         with dots("Fetching data from Bugzilla API"):
             data = fetch_bugs(options, **filters)
+            options.vecho(f" {len(data)} ok", nl=False, err=True)
         if len(data) == 0:
             # exit before writing empty cache
             return options.exit(Result.EMPTY_RESPONSE)
