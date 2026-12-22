@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: WTFPL
-# SPDX-FileCopyrightText: 2024 Anna <cyber@sysrq.in>
+# SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
 # No warranty
 
 """
@@ -75,7 +75,7 @@ def pgo(options: MainOptions, **kwargs: Any) -> None:
     options.breadcrumbs.feed("pgo")
 
 
-@pgo.command(aliases=["stabil", "s"])
+@pgo.command(aliases=["srq", "s"])
 @click.pass_context
 def stabilization(ctx: click.Context, *, init_parent: bool = False) -> None:
     """
