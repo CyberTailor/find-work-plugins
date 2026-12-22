@@ -1,5 +1,7 @@
 2026-12-22  Anna  <cyber@sysrq.in>
 
+	* 1.1.1 release
+
 	* cli.py (scan): print how many results have been found.
 
 	* internal.py (get_packages_for_maintainer): don't pass pathlib.Path

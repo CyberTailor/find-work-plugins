@@ -7,7 +7,7 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "find-work-pkgcheck"
-version = "1.1.0"
+version = "1.1.1"
 authors = [
     {name = "Anna", email = "cyber@sysrq.in"},
 ]
