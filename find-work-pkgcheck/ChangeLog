@@ -2,6 +2,9 @@
 
 	* cli.py (scan): print how many results have been found.
 
+	* internal.py (get_packages_for_maintainer): don't pass pathlib.Path
+	to lxml because it doesn't work.
+
 2026-04-19  Anna  <cyber@sysrq.in>
 
 	* 1.1.0 release

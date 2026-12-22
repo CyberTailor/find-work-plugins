@@ -47,6 +47,7 @@ test = [
 ]
 typecheck = [
     "mypy",
+    "lxml-stubs",
     "sortedcontainers-stubs",
 ]
 lint = [

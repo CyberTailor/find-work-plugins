@@ -14,6 +14,7 @@ import pkgcheck
 import pkgcore.config
 import pkgcore.ebuild.repository
 import pkgcore.vdb.ondisk
+from lxml import etree
 from pkgcore.ebuild.atom import atom
 from pkgcore.ebuild.repo_objs import LocalMetadataXml, RepoConfig
 from pkgcore.ebuild.repository import UnconfiguredTree
@@ -83,10 +84,14 @@ def get_packages_for_maintainer(options: MainOptions) -> list[str]:
     for metadata in sorted(repo_path.glob(category + "/*/metadata.xml")):
         cat = metadata.parent.parent.name
         pkg = metadata.parent.name
-        emails: set[str | None] = {
-            maint.email.strip()
-            for maint in LocalMetadataXml(metadata).maintainers
-        }
+        try:
+            emails: set[str | None] = {
+                maint.email.strip()
+                for maint in LocalMetadataXml(str(metadata)).maintainers
+            }
+        except (TypeError, ValueError, etree.Error):
+            options.echo(f"\n!! Error processing {metadata}", err=True)
+            continue
         if options.maintainer not in emails:
             if options.maintainer == "maintainer-needed@gentoo.org":
                 if len(emails) != 0:
