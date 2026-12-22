@@ -40,9 +40,11 @@ async def _stabilization(options: MainOptions) -> None:
     if raw_data:
         with dots(Status.CACHE_LOAD):
             data = TypeAdapter(Set[StableRequest]).validate_json(raw_data)
+            options.vecho(f" {len(data)} ok")
     else:
         with dots("Fetching data from the Gentoo Packages website"):
             data = await fetch_stabilization(options)
+            options.vecho(f" {len(data)} ok")
         if len(data) == 0:
             # exit before writing empty cache
             return options.exit(Result.EMPTY_RESPONSE)
