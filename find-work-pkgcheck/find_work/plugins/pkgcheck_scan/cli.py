@@ -78,9 +78,11 @@ def scan(options: MainOptions, **kwargs: Any) -> None:
         if raw_pkg_list:
             with dots(Status.CACHE_LOAD):
                 pkg_list = TypeAdapter(list[str]).validate_json(raw_pkg_list)
+                options.vecho(f" {len(pkg_list)} ok", nl=False, err=True)
         else:
             with dots("Preparing a list of packages for this scan"):
                 pkg_list = get_packages_for_maintainer(options)
+                options.vecho(f" {len(pkg_list)} ok", nl=False, err=True)
             if len(pkg_list) == 0:
                 return options.exit(Result.EMPTY_RESPONSE)
             with dots(Status.CACHE_WRITE):
@@ -93,6 +95,7 @@ def scan(options: MainOptions, **kwargs: Any) -> None:
         # that sys.stdout is a TTY
         with redirect_stdout(StringIO()):
             data = do_pkgcheck_scan(options, pkg_list)
+        options.vecho(f" {len(data)} ok", nl=False, err=True)
 
     no_work = True
     with options.get_reporter_for(PkgcheckResultsGroup) as reporter:
