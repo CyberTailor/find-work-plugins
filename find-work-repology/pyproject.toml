@@ -102,3 +102,6 @@ module = [
     "gentoopm.*",
 ]
 ignore_missing_imports = true
+
+[tool.uv.sources]
+repology-client = { git = "https://git.sysrq.in/python/repology-client" }
