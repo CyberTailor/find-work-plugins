@@ -1,8 +1,12 @@
+2026-12-23  Anna  <cyber@sysrq.in>
+
+	* cli.py, internal.py: print how many results have been fetched.
+
 2026-04-19  Anna  <cyber@sysrq.in>
 
 	* 1.1.0 release
 
-	* add a new subcommand to fetch problems from Repology.
+	* cli.py (problems): new subcommand to fetch problems from Repology.
 
 2026-02-20  Anna  <cyber@sysrq.in>
 

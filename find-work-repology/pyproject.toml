@@ -21,7 +21,7 @@ dependencies = [
     "find-work<2,>=1",
     "gentoopm<2",
     "pydantic<3,>=2",
-    "repology-client<2,>=0.7.0",
+    "repology-client<2,>=0.8.0",
     "sortedcontainers",
 ]
 classifiers = [

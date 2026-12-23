@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: WTFPL
-# SPDX-FileCopyrightText: 2024 Anna <cyber@sysrq.in>
+# SPDX-FileCopyrightText: 2024-2026 Anna <cyber@sysrq.in>
 # No warranty
 
 """
-Internal functions that don't depend on any CLI functionality.
+Internal functions.
 """
 
 from collections.abc import Collection, Mapping, Sequence, Set
@@ -13,7 +13,8 @@ import repology_client
 import repology_client.exceptions
 from gentoopm.basepm.atom import PMAtom
 from pydantic import validate_call
-from repology_client.types import Package, Problem
+from repology_client.constants import MAX_PROBLEMS
+from repology_client.types import Package, Problem, ProjectsRange
 from sortedcontainers import SortedDict, SortedList, SortedSet
 
 from find_work.core.cli.options import MainOptions
@@ -36,10 +37,35 @@ async def fetch_problems(options: MainOptions) -> Sequence[Problem]:
     if options.maintainer:
         filters["maintainer"] = options.maintainer
 
+    # Remember pages that have been already fetched
+    visited: set[str] = set()
+
+    result: list[Problem] = []
+    start: str = ""
     async with aiohttp_session() as session:
-        return await repology_client.get_problems(repo=plugin_options.repo,
-                                                  count=5_000, session=session,
-                                                  **filters)
+        while True:
+            batch, start = await repology_client.get_problems_batch(
+                repo=plugin_options.repo, start=start,
+                session=session, **filters
+            )
+
+            # Remove duplicates to work around buggy pagination.
+            previous_page = result[-MAX_PROBLEMS:]
+            for problem in batch:
+                if problem not in previous_page:
+                    result.append(problem)
+
+            options.vecho(f" {len(result)}", nl=False, err=True)
+            if not start:
+                # An empty string means there are no more results
+                break
+            if start in visited:
+                # Beware of infinite loops!
+                start = (start[:-1] + chr(ord(start[-1]) + 1))
+            visited.add(start)
+
+    options.vecho(" ok", nl=False, err=True)
+    return result
 
 
 @validate_call
@@ -54,10 +80,22 @@ async def fetch_outdated(options: MainOptions) -> ProjectsMapping:
     if options.category:
         filters["category"] = options.category
 
+    result: dict[str, PackageSet] = {}
+    proj_range = ProjectsRange()
     async with aiohttp_session() as session:
-        return await repology_client.get_projects(inrepo=plugin_options.repo,
-                                                  outdated="on", count=5_000,
-                                                  session=session, **filters)
+        while True:
+            batch, proj_range = await repology_client.get_projects_batch(
+                proj_range=proj_range, inrepo=plugin_options.repo,
+                outdated="on", session=session, **filters
+            )
+            result.update(batch)
+            options.vecho(f" {len(result)}", nl=False, err=True)
+            if not proj_range:
+                # An empty ProjectsRange means there are no more results
+                break
+
+    options.vecho(" ok", nl=False, err=True)
+    return result
 
 
 def collect_version_bumps(data: Collection[PackageSet],

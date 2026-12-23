@@ -52,6 +52,7 @@ async def _outdated(options: MainOptions) -> None:
     if raw_data:
         with dots(Status.CACHE_LOAD):
             data = TypeAdapter(ProjectsMapping).validate_json(raw_data)
+            options.vecho(f" {len(data)} ok", nl=False, err=True)
     else:
         try:
             with dots("Fetching data from Repology API"):
@@ -95,6 +96,7 @@ async def _problems(options: MainOptions) -> None:
     if raw_data:
         with dots(Status.CACHE_LOAD):
             data = TypeAdapter(Sequence[Problem]).validate_json(raw_data)
+            options.vecho(f" {len(data)} ok", nl=False, err=True)
     else:
         try:
             with dots("Fetching data from Repology API"):
