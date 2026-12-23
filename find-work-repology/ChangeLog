@@ -1,5 +1,7 @@
 2026-12-23  Anna  <cyber@sysrq.in>
 
+	* 1.1.1 release
+
 	* cli.py, internal.py: print how many results have been fetched.
 
 2026-04-19  Anna  <cyber@sysrq.in>
